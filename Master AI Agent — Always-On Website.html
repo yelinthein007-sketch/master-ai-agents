@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master AI Agent — Always-On Website</title>
+  <meta name="description" content="Master AI Agent unified dashboard: 8 specialist agents, 6-step faceless YouTube workflow, n8n 8-platform social engine, 6-layer architecture, and Top 10 GitHub repos." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .dark-mode { background: #0b1120 !important; color: #f1f5f9 !important; }
+    .dark-mode .surface { background: #131c31 !important; border-color: #26324d !important; color: #f1f5f9 !important; }
+    .dark-mode .surface-sub { background: #1a2640 !important; border-color: #26324d !important; }
+    .dark-mode .muted { color: #94a3b8 !important; }
+    .dark-mode .nav-inactive { color: #cbd5e1 !important; }
+    .dark-mode .nav-inactive:hover { background: #1e293b !important; color: #f8fafc !important; }
+    .dark-mode input, .dark-mode select, .dark-mode textarea { background: #0f172a !important; border-color: #334155 !important; color: #f8fafc !important; }
+    .nav-active { background: #4f46e5; color: #ffffff !important; }
+    .nav-inactive { color: #475569; }
+    .nav-inactive:hover { background: #e2e8f0; color: #0f172a; }
+    .toast { animation: slideUp 0.2s ease-out; }
+    @keyframes slideUp {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen transition-colors duration-200">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 surface bg-white border-r border-slate-200 p-5 sticky top-0 h-screen justify-between">
+      <div class="space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm tracking-tight truncate">Master AI Agent</div>
+            <div class="text-[11px] muted text-slate-500">Always-On Web App</div>
+          </div>
+        </div>
+
+        <nav class="space-y-1.5">
+          <button type="button" data-tab="agents" class="nav-btn nav-active w-full px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 transition">
+            <i data-lucide="cpu" class="w-4 h-4"></i> Master Agents
+          </button>
+          <button type="button" data-tab="workflows" class="nav-btn nav-inactive w-full px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 transition">
+            <i data-lucide="git-branch" class="w-4 h-4"></i> Workflows
+          </button>
+          <button type="button" data-tab="stack" class="nav-btn nav-inactive w-full px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 transition">
+            <i data-lucide="layers" class="w-4 h-4"></i> Top 10 &amp; 6 Layers
+          </button>
+          <button type="button" data-tab="brain" class="nav-btn nav-inactive w-full px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 transition">
+            <i data-lucide="brain" class="w-4 h-4"></i> Brain &amp; Lessons
+          </button>
+        </nav>
+      </div>
+
+      <div class="space-y-3 pt-4 border-t border-slate-200 surface-sub rounded-xl p-3">
+        <div class="text-[11px] font-semibold uppercase tracking-wider muted text-slate-500">Workspace</div>
+        <div class="flex items-center justify-between text-xs">
+          <span class="muted text-slate-600">Agents</span>
+          <span class="font-bold" id="side-agents">8</span>
+        </div>
+        <div class="flex items-center justify-between text-xs">
+          <span class="muted text-slate-600">YouTube Steps</span>
+          <span class="font-bold text-emerald-600" id="side-yt">0 / 6</span>
+        </div>
+        <button type="button" id="btn-theme-desktop" class="w-full py-2 rounded-lg border border-slate-200 surface text-xs font-medium flex items-center justify-center gap-1.5 hover:opacity-90 transition">
+          <i data-lucide="moon" class="w-3.5 h-3.5"></i> Toggle Dark Mode
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden surface bg-white border-b border-slate-200 sticky top-0 z-30 px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="bot" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base font-bold truncate">Master AI Agent</h1>
+          <p class="text-[11px] muted text-slate-500 truncate">8 Agents · YouTube + n8n Social</p>
+        </div>
+      </div>
+      <button type="button" id="btn-theme-mobile" class="p-2 rounded-xl border border-slate-200 surface" aria-label="Toggle dark mode">
+        <i data-lucide="moon" class="w-4 h-4"></i>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-10 max-w-5xl w-full mx-auto space-y-6">
+      <!-- Top Quick Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold" id="pill-agents">8 Agents</span>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold" id="pill-yt">0 / 6 YouTube</span>
+          <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold">Draft-Only Safe</span>
+        </div>
+        <button type="button" id="btn-export-all" class="px-3 py-1.5 rounded-lg border border-slate-200 surface text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Export .md
+        </button>
+      </div>
+
+      <!-- TAB 1: MASTER AGENTS -->
+      <section id="tab-agents" class="tab-panel space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight">Master AI Agent Team</h2>
+            <p class="text-sm muted text-slate-600 mt-1">Unified team for faceless YouTube, 8-platform n8n social media automation, and 6-layer architecture.</p>
+          </div>
+          <button type="button" id="btn-open-add" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add Agent
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="all" class="agent-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">All (8)</button>
+          <button type="button" data-filter="Orchestration" class="agent-filter px-3.5 py-1.5 rounded-full text-xs font-medium surface bg-white border border-slate-200">Orchestration</button>
+          <button type="button" data-filter="Content" class="agent-filter px-3.5 py-1.5 rounded-full text-xs font-medium surface bg-white border border-slate-200">Content &amp; Video</button>
+          <button type="button" data-filter="QA & Growth" class="agent-filter px-3.5 py-1.5 rounded-full text-xs font-medium surface bg-white border border-slate-200">QA &amp; Growth</button>
+          <button type="button" data-filter="Architecture" class="agent-filter px-3.5 py-1.5 rounded-full text-xs font-medium surface bg-white border border-slate-200">Architecture</button>
+        </div>
+
+        <div id="agents-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB 2: WORKFLOWS -->
+      <section id="tab-workflows" class="tab-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight">Master Workflow Models</h2>
+            <p class="text-sm muted text-slate-600 mt-1">Track your 6-step Faceless YouTube checklist or inspect the daily n8n social pipeline.</p>
+          </div>
+          <div class="inline-flex rounded-xl surface-sub bg-slate-200 p-1 text-xs font-semibold">
+            <button type="button" id="wf-btn-yt" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition">YouTube (6)</button>
+            <button type="button" id="wf-btn-n8n" class="px-3 py-1.5 rounded-lg muted text-slate-600 transition">n8n Social</button>
+          </div>
+        </div>
+
+        <div id="wf-panel-yt" class="space-y-4">
+          <div class="surface bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>Faceless YouTube Progress</span>
+              <span id="yt-pct" class="text-emerald-600">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+              <div id="yt-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div id="yt-steps-list" class="space-y-2.5"></div>
+        </div>
+
+        <div id="wf-panel-n8n" class="hidden space-y-3">
+          <div class="surface bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span><strong>Primary:</strong> FreeLLMAPI <code>http://localhost:3001/v1</code></span>
+            <span><strong>Failover:</strong> Hugging Face <code>router.huggingface.co/v1</code></span>
+          </div>
+          <div id="n8n-steps-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STACK -->
+      <section id="tab-stack" class="tab-panel hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight">6-Layer Blueprint &amp; Top 10 GitHub Repos</h2>
+          <p class="text-sm muted text-slate-600 mt-1">Core architecture layers and verified open-source agentic AI repositories.</p>
+        </div>
+        <div id="layers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        <div class="space-y-3">
+          <h3 class="text-base font-bold">Top 10 Open-Source Agentic Repos</h3>
+          <div id="repos-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BRAIN & LESSONS -->
+      <section id="tab-brain" class="tab-panel hidden space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight">System Prompt &amp; Lessons Log</h2>
+            <p class="text-sm muted text-slate-600 mt-1">Saved locally in your browser so your lessons persist whenever you reopen this website.</p>
+          </div>
+          <button type="button" id="btn-copy-master" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Prompt
+          </button>
+        </div>
+        <pre id="master-prompt-box" class="bg-slate-900 text-slate-100 rounded-2xl p-4 sm:p-5 text-xs font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+
+        <div class="surface bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="font-bold text-base">Running Lessons Log</h3>
+          <form id="form-add-lesson" class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="lesson-input" required placeholder="Add a one-line lesson..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Add Lesson</button>
+          </form>
+          <ul id="lessons-list" class="divide-y divide-slate-100 text-sm"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 surface bg-white border-t border-slate-200 grid grid-cols-4 text-[11px] font-medium">
+    <button type="button" data-tab="agents" class="nav-btn nav-active py-2.5 flex flex-col items-center gap-1">
+      <i data-lucide="cpu" class="w-4 h-4"></i> Agents
+    </button>
+    <button type="button" data-tab="workflows" class="nav-btn nav-inactive py-2.5 flex flex-col items-center gap-1">
+      <i data-lucide="git-branch" class="w-4 h-4"></i> Flows
+    </button>
+    <button type="button" data-tab="stack" class="nav-btn nav-inactive py-2.5 flex flex-col items-center gap-1">
+      <i data-lucide="layers" class="w-4 h-4"></i> Stack
+    </button>
+    <button type="button" data-tab="brain" class="nav-btn nav-inactive py-2.5 flex flex-col items-center gap-1">
+      <i data-lucide="brain" class="w-4 h-4"></i> Brain
+    </button>
+  </nav>
+
+  <!-- Agent Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="surface bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-xl border border-slate-200">
+      <div class="p-5 border-b border-slate-200 flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="m-level" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700"></span>
+            <span id="m-status" class="text-[11px] font-semibold px-2 py-0.5 rounded-full"></span>
+          </div>
+          <h3 id="m-name" class="text-lg font-bold mt-2"></h3>
+          <p id="m-desc" class="text-sm muted text-slate-600 mt-0.5"></p>
+        </div>
+        <button type="button" id="btn-close-detail" class="p-1.5 rounded-lg muted hover:opacity-80">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="surface-sub bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-[10px] font-semibold uppercase muted text-slate-500 mb-1">LLM / Temp</div>
+            <div id="m-model" class="font-medium text-xs"></div>
+          </div>
+          <div class="surface-sub bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-[10px] font-semibold uppercase muted text-slate-500 mb-1">Tools / Output</div>
+            <div id="m-tools" class="font-medium text-xs"></div>
+          </div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
+          <strong>Guardrail:</strong> <span id="m-guardrail"></span>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold uppercase muted text-slate-500">Starter Prompt</span>
+            <button type="button" id="btn-copy-modal-prompt" class="text-xs font-semibold text-indigo-600 flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+            </button>
+          </div>
+          <pre id="m-prompt" class="bg-slate-900 text-slate-100 rounded-xl p-3.5 text-xs font-mono whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Agent Modal -->
+  <div id="add-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="surface bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-xl border border-slate-200">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold">Add Custom Agent</h3>
+        <button type="button" id="btn-close-add" class="p-1.5 rounded-lg muted"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-add-agent" class="p-5 space-y-3 text-sm">
+        <input type="text" id="new-name" required placeholder="Agent Name" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        <input type="text" id="new-desc" required placeholder="Short job description..." class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        <div class="grid grid-cols-2 gap-3">
+          <select id="new-cat" class="px-3 py-2 rounded-xl border border-slate-300">
+            <option value="Orchestration">Orchestration</option>
+            <option value="Content">Content</option>
+            <option value="QA & Growth">QA &amp; Growth</option>
+            <option value="Architecture">Architecture</option>
+          </select>
+          <select id="new-status" class="px-3 py-2 rounded-xl border border-slate-300">
+            <option value="Active">Active</option>
+            <option value="Draft-Only">Draft-Only</option>
+            <option value="Planned">Planned</option>
+          </select>
+        </div>
+        <textarea id="new-prompt" rows="3" required placeholder="Starter prompt..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" id="btn-cancel-add" class="px-4 py-2 rounded-xl border border-slate-300 font-medium">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold">Save Agent</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-20 lg:bottom-5 right-4 z-50 hidden toast bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = 'master_ai_agent_site_v1';
+    const DEFAULT_AGENTS = [
+      { id: 'manager', name: 'Manager', category: 'Orchestration', level: 'Core · Orchestrator', status: 'Active', model: 'Deep Thinking (temp 0.3)', tools: 'Weekly plan & approval pack', desc: 'Routes goals to the right specialist, enforces approval gates, and verifies facts, rights, and originality.', guardrail: 'Draft only. Never publish, send, or spend without explicit approval.', prompt: '[Manager] Start week 1. Ask me one question at a time about my goal, weekly hours, and budget, then pick the right agent to execute step 1.' },
+      { id: 'researcher', name: 'Researcher', category: 'Content', level: 'YouTube · Discovery', status: 'Active', model: 'Search + Synthesis (temp 0.5)', tools: '5 video ideas with sources', desc: 'Finds niches, topics, hooks, and competitor gaps for faceless YouTube.', guardrail: 'Never invent views, earnings, or trends. Mark unchecked claims as "needs me".', prompt: '[Researcher] Propose 3 faceless YouTube niches and 5 video ideas with clear competitor gaps and sources for each.' },
+      { id: 'strategy', name: 'Strategy Director', category: 'Orchestration', level: 'n8n · Primary Router', status: 'Draft-Only', model: 'FreeLLMAPI auto -> HF :cheapest', tools: '8-platform JSON brief', desc: 'Turns your business brain, niche, and voice into a daily angle across all 8 social platforms.', guardrail: 'Read API keys from environment variables only.', prompt: '[Strategy Director] Build today’s 8-platform social media content brief in JSON for [business name], [niche], and [brand voice].' },
+      { id: 'writer', name: 'Writer', category: 'Content', level: 'Scripts & Social Copy', status: 'Draft-Only', model: 'Creative Tier (temp 0.75)', tools: 'Scripts, 3 titles & 8 native posts', desc: 'Writes YouTube scripts plus native posts for IG, FB, TikTok, LinkedIn, X, Shorts, Threads & Pinterest.', guardrail: 'Original writing only. Zero AI cliches.', prompt: '[Writer] Write a hook, voice-ready script, and 3 title options for this idea—plus native adaptations for Instagram, TikTok, and LinkedIn.' },
+      { id: 'producer', name: 'Producer', category: 'Content', level: 'Video · Audio · Visuals', status: 'Active', model: 'Multimodal / HF TTS & Video', tools: 'Shot list, TTS track & thumbnails', desc: 'Plans scene-by-scene shot cues, clean TTS-ready narration tracks, asset lists, and thumbnails.', guardrail: 'Use rights-cleared media only. Disclose synthetic content.', prompt: '[Producer] Write a 30-second voiceover script for TikTok/Shorts with bracketed visual shot cues and a clean TTS-ready narration track.' },
+      { id: 'qa', name: 'QA Guardian', category: 'QA & Growth', level: 'Evaluation · Safety', status: 'Draft-Only', model: 'HF Router (temp 0.3)', tools: '1-10 scored drafts + NEEDS_ME', desc: 'Audits every draft against brand voice, strips fluff, scores 1-10, and flags missing facts.', guardrail: 'Low temperature (0.3) strict reviewer mode.', prompt: '[QA Guardian] Score each draft 1-10 for brand voice, clarity, CTA, and accuracy. Flag missing facts as "needs me".' },
+      { id: 'analyst', name: 'Analyst', category: 'QA & Growth', level: 'Weekly Feedback Loop', status: 'Planned', model: 'Reasoning (temp 0.3)', tools: '3 next-week changes + lesson', desc: 'Reads pasted 7-day metrics (views, CTR, watch time) and extracts lessons for next week.', guardrail: 'Analyze only user-provided metrics. Never fabricate stats.', prompt: '[Analyst] Here are my last 7 days of views, CTR, and watch time. Give me 3 changes for next week and 1 lesson.' },
+      { id: 'architect', name: 'Architect', category: 'Architecture', level: 'Systems · GitHub Stacks', status: 'Active', model: 'Heavy Build / Code (temp 0.2)', tools: '6-layer spec & n8n JSON', desc: 'Maps goals to the 6-layer agentic blueprint, Top 10 GitHub repos, and failover router plans.', guardrail: 'Run new automations manually 3 times before scheduling.', prompt: '[Architect] Design a 6-layer agentic AI architecture for [goal] using the best open-source GitHub stack.' }
+    ];
+
+    const YT_STEPS = [
+      { id: 1, title: '1. Research', detail: 'Researcher offers 5 grounded video ideas. You pick one.' },
+      { id: 2, title: '2. Script', detail: 'Writer drafts hook, full script, and 3 title options.' },
+      { id: 3, title: '3. Produce', detail: 'Producer delivers shot list, clean TTS track & thumbnail brief.' },
+      { id: 4, title: '4. Check', detail: 'Manager verifies facts, rights, and originality.' },
+      { id: 5, title: '5. Publish', detail: 'Upload manually and disclose synthetic content where asked.' },
+      { id: 6, title: '6. Review', detail: 'Paste 7-day views, CTR & watch time for Analyst review.' }
+    ];
+
+    const N8N_STEPS = [
+      { step: 'Node 1', name: 'Daily 7AM Trigger', detail: 'Schedule Trigger runs every 24h.' },
+      { step: 'Node 2', name: 'Load Business Brain & Config', detail: 'Reads niche, voice, 8 platforms & $env keys.' },
+      { step: 'Node 3', name: 'Agent 1: Strategy Director (FreeLLMAPI)', detail: 'POST localhost:3001/v1/chat/completions (model: "auto").' },
+      { step: 'Node 4', name: 'Router Check + HF Failover', detail: 'Falls back to router.huggingface.co/v1 (:cheapest) on 429/empty.' },
+      { step: 'Node 5', name: 'Agent 2: 8-Platform Copywriter', detail: 'Generates native posts for IG, FB, TikTok, LinkedIn, X, Shorts, Threads & Pinterest.' },
+      { step: 'Node 6', name: 'Agent 3: QA Guardian (HF, temp 0.3)', detail: 'Scores 1-10, strips AI cliches, marks uncertain facts NEEDS_ME.' },
+      { step: 'Node 7', name: 'Human Approval Gate', detail: 'Outputs PENDING_HUMAN_APPROVAL pack.' }
+    ];
+
+    const LAYERS = [
+      { title: '1. Choose LLM', items: 'Use case, base model, failover router, temp 0.3/0.7, guardrails' },
+      { title: '2. Tools & Integrations', items: 'APIs, MCP servers, callable sub-agents, custom functions' },
+      { title: '3. Memory Systems', items: 'Episodic history, working memory, vector DB, SQL, Markdown' },
+      { title: '4. Orchestration', items: 'Routes, triggers, queues, A2A handoffs, 429 failover' },
+      { title: '5. User Interface', items: 'Chat, web app, API endpoint, Slack/Discord approvals' },
+      { title: '6. Testing & Evaluation', items: 'Schema tests, latency checks, 1-10 rubrics & HITL loop' }
+    ];
+
+    const TOP_10 = [
+      { rank: 1, name: 'LangGraph', role: 'Stateful cyclic graphs & HITL', url: 'https://github.com/langchain-ai/langgraph' },
+      { rank: 2, name: 'CrewAI', role: 'Role-based multi-agent crews + MCP', url: 'https://github.com/crewAIInc/crewAI' },
+      { rank: 3, name: 'n8n', role: 'Visual automation (400+ apps)', url: 'https://github.com/n8n-io/n8n' },
+      { rank: 4, name: 'Dify', role: 'Visual LLM studio, RAG & APIs', url: 'https://github.com/langgenius/dify' },
+      { rank: 5, name: 'OpenAI Agents SDK', role: 'Lightweight handoffs & tracing', url: 'https://github.com/openai/openai-agents-python' },
+      { rank: 6, name: 'LlamaIndex Workflows', role: 'RAG-first & event-driven data', url: 'https://github.com/run-llama/llama_index' },
+      { rank: 7, name: 'smolagents', role: 'Hugging Face code-thinking agents', url: 'https://github.com/huggingface/smolagents' },
+      { rank: 8, name: 'Mastra', role: 'TypeScript full-stack web agents', url: 'https://github.com/mastra-ai/mastra' },
+      { rank: 9, name: 'Browser Use', role: 'Autonomous web browsing agent', url: 'https://github.com/browser-use/browser-use' },
+      { rank: 10, name: 'MoneyPrinterTurbo', role: 'Open-source AI short-video studio', url: 'https://github.com/harry0703/MoneyPrinterTurbo' }
+    ];
+
+    const MASTER_PROMPT = `You are my Master AI Agent team: Manager, Researcher, Strategy Director, Writer, Producer, QA Guardian, Analyst, and Architect.
+Start every reply with the active agent name (e.g., [Manager], [Writer]).
+
+Rules:
+- Never invent views, earnings, trends, prices, dates, or facts. Mark unchecked items "needs me".
+- Draft only. Never publish, send, or spend without explicit approval.
+- Use original scripts and rights-cleared media only.
+- Remind me to disclose altered/synthetic content where platforms ask.
+- On every correction, provide a one-line lesson for my Lessons log.`;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        agents: DEFAULT_AGENTS,
+        ytDone: [],
+        dark: false,
+        lessons: [
+          'Run any new scheduled automation manually 3 times before turning on cron.',
+          'Fix the instructions when something goes wrong, not just the reply.',
+          'Use temperature 0.3 for QA/routing and 0.7 for creative writing.'
+        ]
+      };
+    }
+
+    let state = loadState();
+    let activeFilter = 'all';
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateBadges();
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle('dark-mode', !!state.dark);
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      applyTheme();
+      saveState();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied!'); } catch (e) { showToast('Copy manually'); }
+      document.body.removeChild(ta);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function statusClass(s) {
+      if (s === 'Active') return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+      if (s === 'Draft-Only') return 'bg-amber-50 text-amber-700 border border-amber-200';
+      return 'bg-slate-100 text-slate-600 border border-slate-200';
+    }
+
+    function updateBadges() {
+      document.getElementById('pill-agents').textContent = `${state.agents.length} Agents`;
+      document.getElementById('pill-yt').textContent = `${state.ytDone.length} / 6 YouTube`;
+      document.getElementById('side-agents').textContent = state.agents.length;
+      document.getElementById('side-yt').textContent = `${state.ytDone.length} / 6`;
+      const allBtn = document.querySelector('.agent-filter[data-filter="all"]');
+      if (allBtn) allBtn.textContent = `All (${state.agents.length})`;
+    }
+
+    function renderAgents() {
+      const grid = document.getElementById('agents-grid');
+      const items = activeFilter === 'all' ? state.agents : state.agents.filter(a => a.category === activeFilter);
+      grid.innerHTML = items.map(a => `
+        <div class="agent-card surface bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-indigo-400 transition cursor-pointer flex flex-col justify-between gap-3" data-id="${esc(a.id)}">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-medium text-indigo-600">${esc(a.level)}</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${statusClass(a.status)}">${esc(a.status)}</span>
+            </div>
+            <h3 class="text-base font-bold">${esc(a.name)}</h3>
+            <p class="text-xs sm:text-sm muted text-slate-600 mt-1 leading-relaxed">${esc(a.desc)}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs muted text-slate-500">
+            <span class="truncate max-w-[75%]">${esc(a.tools)}</span>
+            <span class="text-indigo-600 font-semibold whitespace-nowrap">Open →</span>
+          </div>
+        </div>
+      `).join('');
+      grid.querySelectorAll('.agent-card').forEach(c => c.addEventListener('click', () => openDetail(c.dataset.id)));
+    }
+
+    function openDetail(id) {
+      const a = state.agents.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('m-level').textContent = a.level;
+      const st = document.getElementById('m-status');
+      st.textContent = a.status;
+      st.className = `text-[11px] font-semibold px-2 py-0.5 rounded-full ${statusClass(a.status)}`;
+      document.getElementById('m-name').textContent = a.name;
+      document.getElementById('m-desc').textContent = a.desc;
+      document.getElementById('m-model').textContent = a.model;
+      document.getElementById('m-tools').textContent = a.tools;
+      document.getElementById('m-guardrail').textContent = a.guardrail;
+      document.getElementById('m-prompt').textContent = a.prompt;
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function renderWorkflows() {
+      const pct = Math.round((state.ytDone.length / YT_STEPS.length) * 100);
+      document.getElementById('yt-pct').textContent = `${pct}%`;
+      document.getElementById('yt-bar').style.width = `${pct}%`;
+      const ytList = document.getElementById('yt-steps-list');
+      ytList.innerHTML = YT_STEPS.map(s => {
+        const done = state.ytDone.includes(s.id);
+        return `
+          <label class="surface flex items-start gap-3 p-4 rounded-2xl border ${done ? 'border-emerald-300' : 'border-slate-200'} bg-white cursor-pointer hover:border-indigo-400 transition shadow-xs">
+            <input type="checkbox" class="yt-check mt-0.5 w-4 h-4 accent-emerald-600 rounded" data-id="${s.id}" ${done ? 'checked' : ''} />
+            <div>
+              <div class="text-sm font-bold ${done ? 'line-through text-emerald-600' : ''}">${esc(s.title)}</div>
+              <div class="text-xs muted text-slate-600 mt-0.5">${esc(s.detail)}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+      ytList.querySelectorAll('.yt-check').forEach(cb => cb.addEventListener('change', () => {
+        const id = Number(cb.dataset.id);
+        if (cb.checked && !state.ytDone.includes(id)) state.ytDone.push(id);
+        else if (!cb.checked) state.ytDone = state.ytDone.filter(x => x !== id);
+        saveState();
+        renderWorkflows();
+      }));
+
+      document.getElementById('n8n-steps-list').innerHTML = N8N_STEPS.map(n => `
+        <div class="surface bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">${esc(n.step)}</span>
+          <h4 class="text-sm font-bold mt-0.5">${esc(n.name)}</h4>
+          <p class="text-xs muted text-slate-600 mt-0.5">${esc(n.detail)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderStack() {
+      document.getElementById('layers-grid').innerHTML = LAYERS.map(l => `
+        <div class="surface bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <h4 class="text-sm font-bold">${esc(l.title)}</h4>
+          <p class="text-xs muted text-slate-600 mt-1 leading-relaxed">${esc(l.items)}</p>
+        </div>
+      `).join('');
+      document.getElementById('repos-grid').innerHTML = TOP_10.map(r => `
+        <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="surface bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-indigo-400 transition flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${r.rank}</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold truncate">${esc(r.name)}</div>
+              <div class="text-xs muted text-slate-600 truncate">${esc(r.role)}</div>
+            </div>
+          </div>
+          <i data-lucide="external-link" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+        </a>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderBrain() {
+      document.getElementById('master-prompt-box').textContent = MASTER_PROMPT;
+      const list = document.getElementById('lessons-list');
+      list.innerHTML = state.lessons.map((l, i) => `
+        <li class="py-2.5 flex items-start justify-between gap-3">
+          <span class="text-xs sm:text-sm">• ${esc(l)}</span>
+          <button type="button" class="del-lesson muted text-slate-400 hover:text-rose-600 shrink-0" data-idx="${i}">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </li>
+      `).join('');
+      list.querySelectorAll('.del-lesson').forEach(b => b.addEventListener('click', () => {
+        state.lessons.splice(Number(b.dataset.idx), 1);
+        saveState();
+        renderBrain();
+      }));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function exportMarkdown() {
+      const md = `# MASTER_AI_AGENT.md\n\n## System Prompt\n\`\`\`\n${MASTER_PROMPT}\n\`\`\`\n\n## Agents (${state.agents.length})\n` +
+        state.agents.map(a => `- **${a.name}** (${a.status}): ${a.desc}`).join('\n') +
+        `\n\n## Lessons Log\n` + state.lessons.map(l => `- ${l}`).join('\n') + '\n';
+      const blob = new Blob([md], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'MASTER_AI_AGENT.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported MASTER_AI_AGENT.md');
+    }
+
+    // Navigation sync (sidebar + mobile bottom bar)
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          const active = b.dataset.tab === target;
+          b.classList.toggle('nav-active', active);
+          b.classList.toggle('nav-inactive', !active);
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.agent-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.agent-filter').forEach(b => {
+          b.className = 'agent-filter px-3.5 py-1.5 rounded-full text-xs font-medium surface bg-white border border-slate-200';
+        });
+        btn.className = 'agent-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white';
+        renderAgents();
+      });
+    });
+
+    document.getElementById('wf-btn-yt').addEventListener('click', () => {
+      document.getElementById('wf-btn-yt').className = 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition';
+      document.getElementById('wf-btn-n8n').className = 'px-3 py-1.5 rounded-lg muted text-slate-600 transition';
+      document.getElementById('wf-panel-yt').classList.remove('hidden');
+      document.getElementById('wf-panel-n8n').classList.add('hidden');
+    });
+    document.getElementById('wf-btn-n8n').addEventListener('click', () => {
+      document.getElementById('wf-btn-n8n').className = 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition';
+      document.getElementById('wf-btn-yt').className = 'px-3 py-1.5 rounded-lg muted text-slate-600 transition';
+      document.getElementById('wf-panel-n8n').classList.remove('hidden');
+      document.getElementById('wf-panel-yt').classList.add('hidden');
+    });
+
+    document.getElementById('btn-theme-desktop').addEventListener('click', toggleTheme);
+    document.getElementById('btn-theme-mobile').addEventListener('click', toggleTheme);
+    document.getElementById('btn-export-all').addEventListener('click', exportMarkdown);
+    document.getElementById('btn-copy-master').addEventListener('click', () => copyText(MASTER_PROMPT));
+    document.getElementById('btn-copy-modal-prompt').addEventListener('click', () => copyText(document.getElementById('m-prompt').textContent));
+    document.getElementById('btn-close-detail').addEventListener('click', () => {
+      document.getElementById('detail-modal').classList.add('hidden');
+      document.getElementById('detail-modal').classList.remove('flex');
+    });
+
+    const openAdd = () => {
+      document.getElementById('add-modal').classList.remove('hidden');
+      document.getElementById('add-modal').classList.add('flex');
+    };
+    const closeAdd = () => {
+      document.getElementById('add-modal').classList.add('hidden');
+      document.getElementById('add-modal').classList.remove('flex');
+    };
+    document.getElementById('btn-open-add').addEventListener('click', openAdd);
+    document.getElementById('btn-close-add').addEventListener('click', closeAdd);
+    document.getElementById('btn-cancel-add').addEventListener('click', closeAdd);
+
+    document.getElementById('form-add-agent').addEventListener('submit', e => {
+      e.preventDefault();
+      state.agents.push({
+        id: 'custom-' + Date.now(),
+        name: document.getElementById('new-name').value.trim(),
+        category: document.getElementById('new-cat').value,
+        level: 'Custom Agent',
+        status: document.getElementById('new-status').value,
+        model: 'Everyday (temp 0.7)',
+        tools: 'Custom output',
+        desc: document.getElementById('new-desc').value.trim(),
+        guardrail: 'Draft only. Ask before external actions.',
+        prompt: document.getElementById('new-prompt').value.trim()
+      });
+      saveState();
+      renderAgents();
+      e.target.reset();
+      closeAdd();
+      showToast('Agent added!');
+    });
+
+    document.getElementById('form-add-lesson').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = document.getElementById('lesson-input').value.trim();
+      if (!v) return;
+      state.lessons.unshift(v);
+      saveState();
+      renderBrain();
+      e.target.reset();
+      showToast('Lesson saved!');
+    });
+
+    // Init
+    applyTheme();
+    updateBadges();
+    renderAgents();
+    renderWorkflows();
+    renderStack();
+    renderBrain();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
